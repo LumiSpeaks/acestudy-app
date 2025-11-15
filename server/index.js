@@ -188,6 +188,21 @@ function generateBasicFlashcards(text, topics = '') {
   return cards;
 }
 
+// Root route for Railway deployment check
+app.get('/', (req, res) => {
+  res.json({ 
+    status: 'ok', 
+    message: 'Acestudy API Server',
+    version: '1.0.0',
+    endpoints: {
+      health: '/api/health',
+      studySession: 'POST /api/study-session',
+      flashcards: 'GET /api/flashcards',
+      stats: 'GET /api/stats'
+    }
+  });
+});
+
 app.get('/api/health', (req, res) => {
   res.json({ status: 'ok', message: 'Acestudy API is running' });
 });
