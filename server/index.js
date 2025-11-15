@@ -14,7 +14,19 @@ const __dirname = path.dirname(__filename);
 const app = express();
 const PORT = process.env.PORT || 5001;
 
-app.use(cors());
+// Configure CORS to allow Vercel frontend
+app.use(cors({
+  origin: [
+    'http://localhost:3000',
+    'https://acestudy-app.vercel.app',
+    'https://acestudy-app-git-main-freds-projects-d8f8c8e8.vercel.app',
+    /\.vercel\.app$/  // Allow all Vercel preview deployments
+  ],
+  credentials: true,
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization']
+}));
+
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
@@ -274,7 +286,12 @@ app.post('/api/study-session', upload.array('files'), async (req, res) => {
     });
   } catch (error) {
     console.error('Error creating study session:', error);
-    res.status(500).json({ success: false, error: error.message });
+    console.error('Error stack:', error.stack);
+    res.status(500).json({ 
+      success: false, 
+      error: error.message,
+      details: process.env.NODE_ENV === 'development' ? error.stack : undefined
+    });
   }
 });
 

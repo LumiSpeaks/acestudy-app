@@ -55,7 +55,10 @@ const AcestudyApp = () => {
   const [statsUpdated, setStatsUpdated] = useState(false);
 
   // Use environment variable for production, fallback to /api for development
-  const API_URL = import.meta.env.VITE_API_URL || '/api';
+  const API_URL = import.meta.env.VITE_API_URL || 
+                  (window.location.hostname.includes('vercel.app') 
+                    ? 'https://acestudy-production.up.railway.app' 
+                    : '/api');
 
   // Load stats from localStorage and backend on mount
   useEffect(() => {
